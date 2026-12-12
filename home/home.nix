@@ -1,0 +1,47 @@
+{ config, pkgs, ... }:
+
+{
+  imports = [
+    ./programs/niri.nix
+    ./programs/noctalia.nix
+    ./programs/kitty.nix
+    ./programs/vscodium.nix
+    ./programs/npm.nix
+    ./programs/starship.nix
+  ];
+
+
+  home.username = "kaku";
+  home.homeDirectory = "/home/kaku";
+
+  home.stateVersion = "26.11";
+
+  home.packages = with pkgs; [
+    ripgrep
+    fd
+    eza
+    jq
+
+    thunar
+    wl-clipboard
+    libnotify
+
+    # 瀏覽器
+    firefox
+
+    # GitHub
+    github-desktop
+
+    # AI App
+    chatgpt
+
+    ## python
+    python3
+    uv
+  ];
+  
+  home.sessionVariables = {
+    EDITOR = "vim";
+  };
+}
+
