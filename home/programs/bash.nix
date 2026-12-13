@@ -29,6 +29,16 @@
       "extglob"
     ];
 
+    shellAliases = {
+      nixos-rebuild = "sudo nixos-rebuild switch --flake /etc/nixos";
+
+      nixos-rebuild-test = "sudo nixos-rebuild test --flake /etc/nixos";
+
+      nixos-rebuild-boot = "sudo nixos-rebuild boot --flake /etc/nixos";
+
+      nixos-update = "nix flake update --flake /etc/nixos";
+    };
+
     initExtra = lib.mkMerge [
       # 在 Starship 之前載入 ble.sh
       (lib.mkOrder 50 ''
