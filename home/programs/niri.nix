@@ -51,7 +51,7 @@
       }
 
       Mod+E {
-        spawn "${pkgs.thunar}/bin/thunar";
+        spawn "${pkgs.nemo-with-extensions}/bin/nemo" "--no-desktop";
       }
 
       
@@ -68,6 +68,10 @@
 
       // 全螢幕
       Mod+Shift+F { fullscreen-window; }
+
+      Mod+S repeat=false {
+        spawn "noctalia" "msg" "panel-toggle" "launcher";
+      }
 
       Mod+Q { close-window; }
     }

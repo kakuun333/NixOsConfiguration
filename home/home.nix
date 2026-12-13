@@ -8,6 +8,7 @@
     ./programs/vscodium.nix
     ./programs/npm.nix
     ./programs/starship.nix
+    ./programs/nemo.nix
   ];
 
 
@@ -22,7 +23,6 @@
     eza
     jq
 
-    thunar
     wl-clipboard
     libnotify
 
