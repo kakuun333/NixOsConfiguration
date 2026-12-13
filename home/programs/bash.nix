@@ -1,0 +1,78 @@
+{ config, pkgs, lib, ... }:
+
+{
+  xdg.enable = true;
+
+  home.packages = with pkgs; [
+    blesh
+    bash-completion
+  ];
+
+  programs.bash = {
+    enable = true;
+    enableCompletion = true;
+
+    # 將歷史紀錄移至 XDG State 目錄
+    historyFile = "${config.xdg.stateHome}/bash/history";
+    historySize = 50000;
+    historyFileSize = 100000;
+
+    historyControl = [
+      "ignoreboth"
+      "erasedups"
+    ];
+
+    shellOptions = [
+      "histappend"
+      "checkwinsize"
+      "globstar"
+      "extglob"
+    ];
+
+    initExtra = lib.mkMerge [
+      # 在 Starship 之前載入 ble.sh
+      (lib.mkOrder 50 ''
+        if [[ -t 0 && -t 1 && -t 2 &&
+              "$TERM" != "dumb" &&
+              "$TERM" != "linux" ]]; then
+          source "${pkgs.blesh}/share/blesh/ble.sh" \
+            --attach=none \
+            --rcfile "${config.xdg.configHome}/blesh/init.sh"
+        fi
+      '')
+
+      # 在 Starship 初始化完成後啟用 ble.sh
+      (lib.mkOrder 2000 ''
+        [[ ! ''${BLE_VERSION-} ]] || ble-attach
+      '')
+    ];
+  };
+
+  # ble.sh 設定
+  xdg.configFile."blesh/init.sh".text = ''
+    # Syntax highlighting
+    bleopt highlight_syntax=1
+    bleopt highlight_filename=1
+    bleopt highlight_variable=1
+
+    # Autosuggestion and completion
+    function my/complete-load-hook {
+      bleopt complete_auto_complete=1
+      bleopt complete_auto_history=1
+      bleopt complete_auto_delay=150
+      bleopt complete_menu_complete=1
+      bleopt complete_menu_filter=1
+      bleopt complete_ambiguous=1
+
+      ble-face auto_complete='fg=242,italic'
+    }
+
+    blehook/eval-after-load complete my/complete-load-hook
+
+    # Hide unnecessary markers
+    bleopt prompt_eol_mark=
+    bleopt exec_errexit_mark=
+    bleopt exec_elapsed_mark=
+    bleopt exec_exit_mark=
+  '';
+}

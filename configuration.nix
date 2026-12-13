@@ -99,6 +99,7 @@
     packages = with pkgs; [
       tree
     ];
+    shell = pkgs.bashInteractive;
   };
 
   environment.systemPackages = with pkgs; [
@@ -118,7 +119,12 @@
 
   nixpkgs.config.allowUnfree = true;
 
+  programs.bash.enableCompletion = true;
   # programs.firefox.enable = true;
+
+  environment.pathsToLink = [
+    "/share/bash-completion"
+  ];
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).

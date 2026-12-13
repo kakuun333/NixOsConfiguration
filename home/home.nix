@@ -10,6 +10,7 @@
     ./programs/starship.nix
     ./programs/nemo.nix
     ./programs/gtk.nix
+    ./programs/bash.nix
   ];
 
 
