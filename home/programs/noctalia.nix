@@ -19,6 +19,11 @@
         lang = "zh_TW.UTF-8";
         time_format = "{:%H:%M}";
         date_format = "%Y年%m月%d日 %A";
+
+        greeter_sync = {
+          auto_sync = true;
+          privilege_command = "pkexec";
+        };
       };
 
       # 主題
