@@ -30,13 +30,13 @@
     ];
 
     shellAliases = {
-      nixos-rebuild = "sudo nixos-rebuild switch --flake /etc/nixos";
+      rebuild = "sudo nixos-rebuild switch --flake /etc/nixos";
 
-      nixos-rebuild-test = "sudo nixos-rebuild test --flake /etc/nixos";
+      rebuild-test = "sudo nixos-rebuild test --flake /etc/nixos";
 
-      nixos-rebuild-boot = "sudo nixos-rebuild boot --flake /etc/nixos";
+      rebuild-boot = "sudo nixos-rebuild boot --flake /etc/nixos";
 
-      nixos-update = "nix flake update --flake /etc/nixos";
+      update = "nix flake update --flake /etc/nixos";
     };
 
     initExtra = lib.mkMerge [
