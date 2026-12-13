@@ -7,6 +7,7 @@
     ./programs/kitty.nix
     ./programs/vscodium.nix
     ./programs/gh.nix
+    ./programs/github-desktop.nix
     ./programs/npm.nix
     ./programs/starship.nix
     ./programs/nemo.nix
@@ -34,9 +35,6 @@
 
     # 瀏覽器
     vivaldi
-
-    # GitHub
-    github-desktop
 
     # AI App
     chatgpt
