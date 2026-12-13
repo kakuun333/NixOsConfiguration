@@ -32,7 +32,6 @@
     libnotify
 
     # 瀏覽器
-    firefox
     vivaldi
 
     # GitHub
@@ -51,14 +50,14 @@
   
   home.sessionVariables = {
     EDITOR = "vim";
-    BROWSER = "firefox";
+    BROWSER = "vivaldi";
   };
 
   xdg.mimeApps.defaultApplications = {
-    "text/html" = [ "firefox.desktop" ];
-    "application/xhtml+xml" = [ "firefox.desktop" ];
-    "x-scheme-handler/http" = [ "firefox.desktop" ];
-    "x-scheme-handler/https" = [ "firefox.desktop" ];
+    "text/html" = [ "vivaldi-stable.desktop" ];
+    "application/xhtml+xml" = [ "vivaldi-stable.desktop" ];
+    "x-scheme-handler/http" = [ "vivaldi-stable.desktop" ];
+    "x-scheme-handler/https" = [ "vivaldi-stable.desktop" ];
   };
 }
 
