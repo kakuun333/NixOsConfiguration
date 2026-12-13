@@ -35,9 +35,12 @@
     # AI App
     chatgpt
 
-    ## python
+    # python
     python3
     uv
+
+    # discord
+    discord
   ];
   
   home.sessionVariables = {
