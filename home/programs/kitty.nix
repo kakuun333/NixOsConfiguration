@@ -10,6 +10,8 @@
     };
 
     settings = {
+      env = "LC_MESSAGES=en_US.UTF-8";
+
       # 隱藏標題列及視窗裝飾
       hide_window_decorations = "yes";
 

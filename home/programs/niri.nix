@@ -50,9 +50,7 @@
         spawn "${pkgs.kitty}/bin/kitty";
       }
 
-      Mod+E {
-        spawn "${pkgs.nemo-with-extensions}/bin/nemo" "--no-desktop";
-      }
+      Mod+E { spawn "${pkgs.coreutils}/bin/env" "LANG=zh_TW.UTF-8" "LC_MESSAGES=zh_TW.UTF-8" "LANGUAGE=zh_TW:en" "${pkgs.nemo-with-extensions}/bin/nemo" "--no-desktop"; }
 
       
       Mod+Left  { focus-column-left; }
