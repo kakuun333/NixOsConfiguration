@@ -12,6 +12,7 @@
     ./programs/gtk.nix
     ./programs/bash.nix
     ./programs/powershell.nix
+    ./programs/fastfetch.nix
   ];
 
 

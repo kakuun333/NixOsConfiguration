@@ -45,6 +45,13 @@
       (lib.mkOrder 2000 ''
         [[ ! ''${BLE_VERSION-} ]] || ble-attach
       '')
+
+      # 自動顯示 Fastfetch
+      (lib.mkOrder 1950 ''
+        if [[ -t 1 && "$TERM" != "dumb" ]]; then
+            fastfetch
+        fi
+      '')
     ];
   };
 
