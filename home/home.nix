@@ -14,6 +14,7 @@
     ./programs/bash.nix
     ./programs/powershell.nix
     ./programs/fastfetch.nix
+    ./programs/office365_flake.nix
   ];
 
 

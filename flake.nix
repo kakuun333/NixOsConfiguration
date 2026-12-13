@@ -27,6 +27,8 @@
       url = "github:noctalia-dev/noctalia-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    office365.url = "github:Tombert/office365_flake";
   };
 
   outputs = { self, nixpkgs, home-manager, ... } @ inputs:
