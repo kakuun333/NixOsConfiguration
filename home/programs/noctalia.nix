@@ -32,6 +32,8 @@
           enable_builtin_templates = true;
           builtin_ids = [
             "niri"
+            "gtk3"
+            "gtk4"
           ];
         };
       };
