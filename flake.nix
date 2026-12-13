@@ -29,32 +29,40 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, ... } @ inputs: {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
+  outputs = { self, nixpkgs, home-manager, ... } @ inputs:
+    let
+      mkHost = host: nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
 
-      specialArgs = {
-        inherit inputs;
-      };
-      
-      modules = [
-        ./configuration.nix
+        specialArgs = {
+          inherit inputs;
+        };
 
-        home-manager.nixosModules.home-manager
+        modules = [
+          ./hosts/${host}/configuration.nix
 
-        {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-           
-            extraSpecialArgs = {
-              inherit inputs;
+          home-manager.nixosModules.home-manager
+
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+
+              extraSpecialArgs = {
+                inherit inputs;
+              };
+
+              users.kaku = import ./home/home.nix;
             };
-
-            users.kaku = import ./home/home.nix;
-          };
-        }
-      ];
+          }
+        ];
+      };
+    in
+    {
+      nixosConfigurations = {
+        kaku-laptop = mkHost "laptop";
+        kaku-desktop = mkHost "desktop";
+        kaku-vm = mkHost "vm";
+      };
     };
-  };
 }

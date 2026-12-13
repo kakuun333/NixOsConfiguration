@@ -5,20 +5,18 @@
 { config, lib, pkgs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
+  imports = [
+    # Include the results of the hardware scan.
+    ./audio.nix
+    ./fonts.nix
 
-      ./modules/audio.nix
-      ./modules/fonts.nix
-      
-      ./modules/desktop/niri.nix
-      ./modules/desktop/graphics.nix
-      ./modules/desktop/portals.nix
-      ./modules/desktop/services.nix
-      ./modules/desktop/greeter.nix
-      ./modules/desktop/fcitx5.nix
-    ];
+    ./desktop/niri.nix
+    ./desktop/graphics.nix
+    ./desktop/portals.nix
+    ./desktop/services.nix
+    ./desktop/greeter.nix
+    ./desktop/fcitx5.nix
+  ];
 
   boot.loader.systemd-boot.enable = false;
 

@@ -32,12 +32,6 @@
           blur = 0.05;
           tint = 0.15;
         };
-
-        # VMware 虛擬螢幕專屬桌布效果
-        wallpapers."Virtual-1" = {
-          blur = 0.05;
-          tint = 0.15;
-        };
       };
 
       clock = {
@@ -53,16 +47,4 @@
       cursor.size = 24;
     };
   };
-
-  # VMware rendering compatibility
-  services.greetd.settings.default_session.command =
-    lib.mkForce (
-      "${pkgs.coreutils}/bin/env "
-      + "LIBGL_ALWAYS_SOFTWARE=1 "
-      + "WLR_RENDERER=pixman "
-      + "XDG_DATA_DIRS=${config.services.displayManager.sessionData.desktops}/share "
-      + "NOCTALIA_GREETER_LOG=/var/lib/noctalia-greeter/debug.log "
-      + "WLR_LOG=debug "
-      + "${config.services.displayManager.noctalia-greeter.package}/bin/noctalia-greeter-session"
-    );
 }
