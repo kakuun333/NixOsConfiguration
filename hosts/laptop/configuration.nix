@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   imports = [
@@ -16,7 +16,7 @@
   hardware.bluetooth.enable = true;
 
   # Bootloader settings:
-  # 依照筆記型電腦的實際安裝環境設定
+  boot.loader.efi.efiSysMountPoint = lib.mkForce "/boot/efi";
 
   system.stateVersion = "26.11";
 }
