@@ -6,6 +6,7 @@
   programs.starship = {
     enable = true;
     enableBashIntegration = true;
+    enableTransience = false;
 
     settings = {
       "$schema" = "https://starship.rs/config-schema.json";

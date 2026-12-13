@@ -11,6 +11,7 @@
     ./programs/nemo.nix
     ./programs/gtk.nix
     ./programs/bash.nix
+    ./programs/powershell.nix
   ];
 
 
