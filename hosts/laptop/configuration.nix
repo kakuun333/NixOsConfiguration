@@ -3,6 +3,7 @@
 {
   imports = [
     ../../modules/common.nix
+    ../../modules/docker.nix
     ./hardware-configuration.nix
   ];
 
