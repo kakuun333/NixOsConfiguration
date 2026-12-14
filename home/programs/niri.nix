@@ -46,17 +46,31 @@
     }
 
     binds {
+      Mod+Shift+Slash { show-hotkey-overlay; }
+      Mod+O repeat=false { toggle-overview; }
+
       Mod+T {
         spawn "${pkgs.kitty}/bin/kitty";
       }
 
       Mod+E { spawn "${pkgs.coreutils}/bin/env" "LANG=zh_TW.UTF-8" "LC_MESSAGES=zh_TW.UTF-8" "LANGUAGE=zh_TW:en" "${pkgs.nemo-with-extensions}/bin/nemo" "--no-desktop"; }
 
-      
       Mod+Left  { focus-column-left; }
       Mod+Right { focus-column-right; }
       Mod+Up    { focus-workspace-up; }
       Mod+Down  { focus-workspace-down; }
+
+      Mod+Ctrl+Left  { move-column-left; }
+      Mod+Ctrl+Right { move-column-right; }
+      Mod+Ctrl+Up    { move-column-to-workspace-up; }
+      Mod+Ctrl+Down  { move-column-to-workspace-down; }
+
+      Mod+BracketLeft  { consume-or-expel-window-left; }
+      Mod+BracketRight { consume-or-expel-window-right; }
+      Mod+R { switch-preset-column-width; }
+
+      Mod+V       { toggle-window-floating; }
+      Mod+Shift+V { switch-focus-between-floating-and-tiling; }
 
       // 最大化視窗欄
       Mod+F { maximize-column; }
@@ -72,6 +86,7 @@
       }
 
       Mod+Q { close-window; }
+      Mod+Shift+E repeat=false { quit; }
     }
 
   include optional=true "${config.xdg.configHome}/niri/noctalia.kdl"
