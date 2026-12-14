@@ -20,6 +20,11 @@
         time_format = "{:%H:%M}";
         date_format = "%Y年%m月%d日 %A";
 
+        screenshot = {
+          directory = "${config.home.homeDirectory}/Pictures/Screenshots";
+          save_to_file = true;
+        };
+
         greeter_sync = {
           auto_sync = true;
           privilege_command = "pkexec";

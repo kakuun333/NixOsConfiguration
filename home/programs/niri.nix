@@ -91,6 +91,9 @@
       Mod+S repeat=false {
         spawn "noctalia" "msg" "panel-toggle" "launcher";
       }
+      Mod+Shift+S repeat=false hotkey-overlay-title="擷取螢幕選取範圍" {
+        spawn "noctalia" "msg" "screenshot-region" "--no-confirm-region" "--no-annotate" "--copy-to-clipboard";
+      }
 
       Mod+Q { close-window; }
       Mod+Shift+E repeat=false { quit; }
