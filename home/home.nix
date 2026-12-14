@@ -45,6 +45,9 @@
 
     # discord
     discord
+
+    # 工作管理員
+    mission-center
   ];
   
   home.sessionVariables = {
