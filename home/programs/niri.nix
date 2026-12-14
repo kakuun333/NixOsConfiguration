@@ -46,6 +46,13 @@
     }
 
     binds {
+      // 筆電音量與螢幕亮度鍵
+      XF86AudioRaiseVolume  { spawn "noctalia" "msg" "volume-up"; }
+      XF86AudioLowerVolume  { spawn "noctalia" "msg" "volume-down"; }
+      XF86AudioMute repeat=false { spawn "noctalia" "msg" "volume-mute"; }
+      XF86MonBrightnessUp   { spawn "noctalia" "msg" "brightness-up"; }
+      XF86MonBrightnessDown { spawn "noctalia" "msg" "brightness-down"; }
+
       Mod+Shift+Slash { show-hotkey-overlay; }
       Mod+O repeat=false { toggle-overview; }
 
