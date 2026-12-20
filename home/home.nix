@@ -4,6 +4,7 @@
   imports = [
     ./programs/niri.nix
     ./programs/noctalia.nix
+    ./programs/chromium.nix
     ./programs/kitty.nix
     ./programs/vscodium.nix
     ./programs/gh.nix
