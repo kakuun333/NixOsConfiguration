@@ -8,6 +8,7 @@ in
   imports = [
     ../../modules/common.nix
     ../../modules/docker.nix
+    ../../modules/no-ip.nix
     ./hardware-configuration.nix
   ];
 
