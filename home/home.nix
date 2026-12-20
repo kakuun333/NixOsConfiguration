@@ -37,6 +37,7 @@
 
     # 瀏覽器
     vivaldi
+    google-chrome
 
     # AI App
     chatgpt
