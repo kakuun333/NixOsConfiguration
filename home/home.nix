@@ -50,6 +50,9 @@
 
     # 工作管理員
     mission-center
+
+    # 磁碟管理員
+    gnome-disk-utility
   ];
   
   home.sessionVariables = {
