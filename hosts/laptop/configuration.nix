@@ -9,6 +9,7 @@ in
     ../../modules/common.nix
     ../../modules/docker.nix
     ../../modules/no-ip.nix
+    ../../modules/korean-presentation-practice.nix
     ./hardware-configuration.nix
   ];
 
