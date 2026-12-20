@@ -12,6 +12,7 @@
     ./programs/npm.nix
     ./programs/starship.nix
     ./programs/nemo.nix
+    ./programs/7zip.nix
     ./programs/gtk.nix
     ./programs/bash.nix
     ./programs/powershell.nix
