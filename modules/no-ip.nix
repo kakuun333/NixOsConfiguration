@@ -1,7 +1,7 @@
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 let
-  credentialsFile = "/etc/default/noip-duc";
+  credentialsFile = config.sops.secrets.noip-env.path;
 in
 {
   environment.systemPackages = [ pkgs.noip ];

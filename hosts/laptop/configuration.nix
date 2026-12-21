@@ -10,6 +10,7 @@ in
     ../../modules/docker.nix
     ../../modules/no-ip.nix
     ../../modules/korean-presentation-practice.nix
+    ./secrets.nix
     ./hardware-configuration.nix
   ];
 
