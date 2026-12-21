@@ -40,6 +40,52 @@ in
       }
     ];
 
+    extraConfigLua = ''
+      local codex_buffer
+
+      vim.keymap.set("n", "<Space>aa", function()
+        if codex_buffer and not vim.api.nvim_buf_is_valid(codex_buffer) then
+          codex_buffer = nil
+        end
+
+        local window = codex_buffer and vim.fn.bufwinid(codex_buffer) or -1
+        if window ~= -1 then
+          if vim.fn.winlayout()[1] == "leaf" then
+            vim.api.nvim_win_set_buf(window, vim.api.nvim_create_buf(true, false))
+          else
+            vim.api.nvim_win_hide(window)
+          end
+          return
+        end
+
+        if codex_buffer and vim.fn.jobwait({ vim.b[codex_buffer].terminal_job_id }, 0)[1] ~= -1 then
+          vim.api.nvim_buf_delete(codex_buffer, {})
+          codex_buffer = nil
+        end
+
+        if not codex_buffer and vim.fn.executable("codex") == 0 then
+          vim.notify("Codex CLI was not found on PATH", vim.log.levels.ERROR)
+          return
+        end
+
+        local buffer = codex_buffer or vim.api.nvim_create_buf(false, true)
+        vim.api.nvim_open_win(buffer, true, {
+          split = "right",
+          win = -1,
+          width = math.floor(vim.o.columns * 0.4),
+        })
+
+        if not codex_buffer then
+          vim.cmd.terminal("codex")
+          codex_buffer = vim.api.nvim_get_current_buf()
+          vim.bo[codex_buffer].bufhidden = "hide"
+          vim.bo[codex_buffer].buflisted = false
+        end
+
+        vim.cmd.startinsert()
+      end, { desc = "Toggle Codex terminal" })
+    '';
+
     lsp.servers.nil_ls.enable = true;
 
     plugins = {
