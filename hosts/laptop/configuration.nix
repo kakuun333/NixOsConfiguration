@@ -11,10 +11,10 @@ in
     ../../modules/no-ip.nix
     ../../modules/korean-presentation-practice.nix
     ./secrets.nix
+    ./network.nix
+    ./firewall.nix
     ./hardware-configuration.nix
   ];
-
-  networking.hostName = "kaku-laptop";
 
   # GTX 1650 Ti 負責渲染，Intel 內顯負責內建螢幕輸出。
   services.xserver.videoDrivers = [ "modesetting" "nvidia" ];
