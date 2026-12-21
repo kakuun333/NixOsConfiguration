@@ -1,9 +1,12 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   home.packages = with pkgs; [
     nemo-with-extensions
   ];
+
+  xdg.dataFile."thumbnailers/gdk-pixbuf-thumbnailer.thumbnailer".source =
+    "${pkgs.gdk-pixbuf}/share/thumbnailers/gdk-pixbuf-thumbnailer.thumbnailer";
 
   xdg.mimeApps = {
     enable = true;
@@ -29,8 +32,13 @@
     ];
   };
 
-  # 使用 Kitty 作為預設終端機
   dconf.settings = {
+    "org/nemo/preferences" = {
+      # 64MiB 以內大小的圖片檔會產生縮圖
+      thumbnail-limit = lib.hm.gvariant.mkUint64 (64 * 1024 * 1024);
+    };
+
+    # 使用 Kitty 作為預設終端機
     "org/cinnamon/desktop/applications/terminal" = {
       exec = "${pkgs.kitty}/bin/kitty";
     };
