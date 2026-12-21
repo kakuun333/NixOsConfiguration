@@ -5,6 +5,8 @@
     ./programs/niri.nix
     ./programs/noctalia.nix
     ./programs/chromium.nix
+    ./programs/vivaldi.nix
+    ./programs/web-autoscroll.nix
     ./programs/kitty.nix
     ./programs/vscodium.nix
     ./programs/gh.nix
@@ -37,18 +39,11 @@
     libnotify
 
     # 瀏覽器
-    vivaldi
     google-chrome
-
-    # AI App
-    chatgpt
 
     # python
     python3
     uv
-
-    # discord
-    discord
 
     # 工作管理員
     mission-center
@@ -59,14 +54,6 @@
   
   home.sessionVariables = {
     EDITOR = "vim";
-    BROWSER = "vivaldi";
-  };
-
-  xdg.mimeApps.defaultApplications = {
-    "text/html" = [ "vivaldi-stable.desktop" ];
-    "application/xhtml+xml" = [ "vivaldi-stable.desktop" ];
-    "x-scheme-handler/http" = [ "vivaldi-stable.desktop" ];
-    "x-scheme-handler/https" = [ "vivaldi-stable.desktop" ];
   };
 }
 

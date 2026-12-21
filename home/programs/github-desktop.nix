@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ autoscrollFlag, config, pkgs, ... }:
 
 let
   desktop = pkgs.github-desktop;
@@ -33,6 +33,7 @@ let
 
       rm "$out/bin/github-desktop"
       makeWrapper ${pkgs.electron}/bin/electron "$out/bin/github-desktop" \
+        --add-flags "${autoscrollFlag}" \
         --add-flags "$app" \
         --run 'if [[ -n "$NIXOS_OZONE_WL" && -n "$WAYLAND_DISPLAY" ]]; then set -- --ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true "$@"; fi' \
         --inherit-argv0
