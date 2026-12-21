@@ -6,10 +6,25 @@ let
 
   officeEnv = {
     MS365_LANG = "zh-tw";
-    MS365_WAYLAND = "1";
+    MS365_WAYLAND = "0";
     MS365_RUNNER = "ge";
     MS365_EDITION = "64";
     MS365_WINETRICKS = "corefonts msxml6 riched20 gdiplus webview2";
+  };
+
+  officeWithFcitx5 = pkgs.symlinkJoin {
+    name = "ms365-with-fcitx5";
+    paths = [ office.ms365 ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+
+    # 選單沿用 Niri 登入時的環境，啟動器須帶入目前的 Office 設定。
+    postBuild = ''
+      for launcher in "$out"/bin/ms365-*; do
+        wrapProgram "$launcher" \
+          --set MS365_WAYLAND ${officeEnv.MS365_WAYLAND} \
+          --set XMODIFIERS @im=fcitx
+      done
+    '';
   };
 
   officeSetup = pkgs.writeShellApplication {
@@ -57,7 +72,7 @@ let
 in
 {
   home.packages = [
-    office.ms365
+    officeWithFcitx5
     officeSetup
   ];
 
