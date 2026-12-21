@@ -30,7 +30,7 @@
     ];
 
     shellAliases = {
-      rebuild = "sudo nixos-rebuild switch --flake /etc/nixos";
+      rebuild = "nix flake update llm-agents --refresh --flake /etc/nixos && sudo nixos-rebuild switch --flake /etc/nixos --no-update-lock-file";
 
       rebuild-test = "sudo nixos-rebuild test --flake /etc/nixos";
 

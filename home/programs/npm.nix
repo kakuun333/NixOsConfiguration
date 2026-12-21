@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, inputs, pkgs, ... }:
 
 {
   programs.npm = {
@@ -14,7 +14,7 @@
     "${config.home.homeDirectory}/.npm-global/bin"
   ];
 
-  home.packages = with pkgs; [
-    codex
+  home.packages = [
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex
   ];
 }

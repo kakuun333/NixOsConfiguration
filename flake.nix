@@ -6,6 +6,8 @@
 
     nixvim.url = "github:nix-community/nixvim/nixos-26.11";
 
+    llm-agents.url = "github:numtide/llm-agents.nix";
+
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
