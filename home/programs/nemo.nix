@@ -34,6 +34,8 @@
 
   dconf.settings = {
     "org/nemo/preferences" = {
+      default-folder-viewer = "list-view";
+
       # 64MiB 以內大小的圖片檔會產生縮圖
       thumbnail-limit = lib.hm.gvariant.mkUint64 (64 * 1024 * 1024);
     };
