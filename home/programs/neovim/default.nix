@@ -17,6 +17,7 @@
     ];
 
     plugins = {
+      codediff.enable = true;
       lualine.enable = true;
       telescope.enable = true;
     };
