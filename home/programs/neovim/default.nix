@@ -12,9 +12,24 @@ in
 
   programs.nixvim = {
     enable = true;
-    opts.number = true;
+    opts = {
+      mouse = "a";
+      number = true;
+    };
 
     keymaps = [
+      {
+        mode = "n";
+        key = "<C-b>";
+        action = "<cmd>Neotree show last toggle<CR>";
+        options.desc = "Toggle file explorer";
+      }
+      {
+        mode = "n";
+        key = "<C-S-e>";
+        action = "<cmd>Neotree focus filesystem reveal<CR>";
+        options.desc = "Reveal file in explorer";
+      }
       {
         mode = "n";
         key = "<C-p>";
@@ -39,6 +54,67 @@ in
       treesitter = {
         enable = true;
         highlight.enable = true;
+      };
+
+      neo-tree = {
+        enable = true;
+        settings = {
+          close_if_last_window = true;
+          sort_case_insensitive = true;
+
+          source_selector = {
+            winbar = true;
+            tabs_layout = "start";
+            sources = [
+              {
+                source = "filesystem";
+                display_name = " Files ";
+              }
+              {
+                source = "buffers";
+                display_name = " Open Editors ";
+              }
+              {
+                source = "git_status";
+                display_name = " Changes ";
+              }
+            ];
+          };
+
+          window = {
+            position = "left";
+            width = 34;
+            mappings = {
+              "<C-b>" = "none";
+              "<Left>" = "close_node";
+              "<Right>" = "open";
+              P = {
+                command = "toggle_preview";
+                config.use_float = false;
+              };
+            };
+          };
+
+          filesystem = {
+            follow_current_file = {
+              enabled = true;
+              leave_dirs_open = true;
+            };
+            group_empty_dirs = true;
+            use_libuv_file_watcher = true;
+            filtered_items = {
+              hide_dotfiles = false;
+              never_show = [ ".git" ];
+            };
+            window.mappings = {
+              "<F2>" = "rename";
+              "<Del>" = "trash";
+              "<C-c>" = "copy_to_clipboard";
+              "<C-x>" = "cut_to_clipboard";
+              "<C-v>" = "paste_from_clipboard";
+            };
+          };
+        };
       };
 
       markdown-preview = {
