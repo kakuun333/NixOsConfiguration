@@ -11,6 +11,8 @@ in
   imports = [ inputs.nixvim.homeModules.nixvim ];
 
   programs.nixvim = {
+    imports = [ ./monokai-kaku.nix ];
+
     enable = true;
     opts = {
       mouse = "a";
