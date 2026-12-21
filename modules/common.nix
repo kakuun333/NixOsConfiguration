@@ -116,7 +116,7 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  programs.bash.enableCompletion = true;
+  programs.bash.completion.enable = true;
   # programs.firefox.enable = true;
 
   environment.pathsToLink = [
