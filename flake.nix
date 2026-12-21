@@ -14,6 +14,8 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
+    nixvim.url = "github:nix-community/nixvim/nixos-26.11";
+
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
