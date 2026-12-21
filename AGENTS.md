@@ -23,7 +23,7 @@ All commit messages must follow the following format:
 
 ### Rules
 
-- Write commit messages in English.
+- Write commit messages in Traditional Chinese.
 - Use lowercase types and scopes.
 - Use imperative verbs in descriptions.
 - Do not end descriptions with a period.
@@ -34,8 +34,8 @@ All commit messages must follow the following format:
 
 ### Examples
 
-- `feat(niri): add window navigation keybindings`
-- `fix(fcitx5): resolve input method switching issue`
-- `theme(noctalia): enable dynamic wallpaper colors`
-- `deps(flake): update nixpkgs inputs`
-- `refactor(home): split application modules`
+- `feat(niri): 新增視窗切換快捷鍵`
+- `fix(fcitx5): 修正輸入法切換問題`
+- `theme(noctalia): 啟用動態桌布配色`
+- `deps(flake): 更新 nixpkgs 輸入`
+- `refactor(home): 拆分應用程式模組`
