@@ -9,6 +9,7 @@
     # Include the results of the hardware scan.
     ./audio.nix
     ./fonts.nix
+    ./git.nix
 
     ./desktop/niri.nix
     ./desktop/graphics.nix
@@ -101,7 +102,6 @@
 
   environment.systemPackages = with pkgs; [
     vim
-    git
     wget
     curl
     fastfetch
