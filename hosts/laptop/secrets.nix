@@ -18,9 +18,6 @@ in
       rustdesk-password = {
         restartUnits = [ "rustdesk-password.service" ];
       };
-      noip-env = {
-        restartUnits = [ "noip-duc.service" ];
-      };
     };
   };
 
