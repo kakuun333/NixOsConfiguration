@@ -21,6 +21,36 @@ in
 
     keymaps = [
       {
+        mode = [ "n" "i" ];
+        key = "<C-S-c>";
+        action = "<Cmd>yank +<CR>";
+        options.desc = "Copy current line to system clipboard";
+      }
+      {
+        mode = "x";
+        key = "<C-S-c>";
+        action = ''"+y'';
+        options.desc = "Copy selection to system clipboard";
+      }
+      {
+        mode = "n";
+        key = "<C-S-v>";
+        action = ''"+p'';
+        options.desc = "Paste from system clipboard";
+      }
+      {
+        mode = "i";
+        key = "<C-S-v>";
+        action = "<C-r><C-o>+";
+        options.desc = "Insert from system clipboard";
+      }
+      {
+        mode = "x";
+        key = "<C-S-v>";
+        action = ''"+P'';
+        options.desc = "Replace selection from system clipboard";
+      }
+      {
         mode = "n";
         key = "<C-b>";
         action = "<cmd>Neotree show last toggle<CR>";
@@ -41,6 +71,20 @@ in
     ];
 
     extraConfigLua = ''
+      if vim.env.KITTY_WINDOW_ID then
+        local function set_kitty_editor(active)
+          local value = active and "=MQ==" or ""
+          vim.api.nvim_ui_send("\x1b]1337;SetUserVar=in_nvim" .. value .. "\x07")
+        end
+
+        vim.api.nvim_create_autocmd({ "VimEnter", "VimResume", "TermLeave" }, {
+          callback = function() set_kitty_editor(true) end,
+        })
+        vim.api.nvim_create_autocmd({ "VimLeave", "VimSuspend", "TermEnter" }, {
+          callback = function() set_kitty_editor(false) end,
+        })
+      end
+
       local codex_buffer
 
       vim.keymap.set("n", "<Space>aa", function()

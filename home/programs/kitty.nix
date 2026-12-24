@@ -4,6 +4,12 @@
   programs.kitty = {
     enable = true;
 
+    # 在 Neovim 編輯文字時，將複製與貼上快捷鍵交給編輯器。
+    extraConfig = ''
+      map --when-focus-on var:in_nvim ctrl+shift+c
+      map --when-focus-on var:in_nvim ctrl+shift+v
+    '';
+
     font = {
       name = "JetBrainsMono Nerd Font";
       size = 12;
