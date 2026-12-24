@@ -129,6 +129,7 @@
   nixpkgs.config.allowUnfree = true;
 
   programs.bash.completion.enable = true;
+  programs.nix-ld.enable = true; # 讓 uv 下載的 Python 能在 NixOS 上執行。
   # programs.firefox.enable = true;
 
   environment.pathsToLink = [

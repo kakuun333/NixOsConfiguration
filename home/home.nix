@@ -12,6 +12,7 @@
     ./programs/gh.nix
     ./programs/github-desktop.nix
     ./programs/npm.nix
+    ./programs/uv.nix
     ./programs/starship.nix
     ./programs/nemo.nix
     ./programs/7zip.nix
@@ -40,10 +41,6 @@
 
     # 瀏覽器
     google-chrome
-
-    # python
-    python3
-    uv
 
     # 工作管理員
     mission-center
