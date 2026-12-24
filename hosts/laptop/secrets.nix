@@ -2,6 +2,7 @@
 
 let
   secretsFile = ../../secrets/laptop.json;
+  hasDynv6 = (builtins.fromJSON (builtins.readFile secretsFile)) ? dynv6-env;
   rustdesk = pkgs.callPackage ../../packages/rustdesk.nix { };
 in
 {
@@ -18,7 +19,15 @@ in
       rustdesk-password = {
         restartUnits = [ "rustdesk-password.service" ];
       };
+    } // lib.optionalAttrs hasDynv6 {
+      dynv6-env.restartUnits = [ "dynv6-ipv4.service" ];
     };
+  };
+
+  services.dynv6-ipv4 = lib.mkIf hasDynv6 {
+    enable = true;
+    connectionProfile = "home-ethernet";
+    environmentFile = config.sops.secrets.dynv6-env.path;
   };
 
   systemd.services.rustdesk-password = {

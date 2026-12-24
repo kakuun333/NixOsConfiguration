@@ -4,6 +4,7 @@
   imports = [
     ../../modules/common.nix
     ../../modules/docker.nix
+    ../../modules/dynv6.nix
     ../../modules/korean-presentation-practice.nix
     ./secrets.nix
     ./network.nix
