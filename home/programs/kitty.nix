@@ -8,6 +8,10 @@
     extraConfig = ''
       map --when-focus-on var:in_nvim ctrl+shift+c
       map --when-focus-on var:in_nvim ctrl+shift+v
+
+      # 編輯指令時將重做交給 shell，PSReadLine 的 Windows 模式使用 Ctrl+Y。
+      map --when-focus-on var:in_blesh ctrl+shift+z
+      map --when-focus-on var:in_psreadline ctrl+shift+z send_key ctrl+y
     '';
 
     font = {

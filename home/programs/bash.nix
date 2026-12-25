@@ -67,6 +67,22 @@
 
   # ble.sh 設定
   xdg.configFile."blesh/init.sh".text = ''
+    # Shift + 方向鍵沿用 ble.sh 的選取功能，Ctrl+A 全選目前輸入的指令。
+    function ble/widget/my/select-all {
+      ble/widget/beginning-of-text
+      ble/widget/@marked end-of-text
+    }
+
+    ble-bind -m emacs -f C-a my/select-all
+    ble-bind -m emacs -f C-z emacs/undo
+    ble-bind -m emacs -f C-S-z emacs/redo
+
+    # 讓 Kitty 只在編輯指令時將 Ctrl+Shift+Z 交給 ble.sh。
+    if [[ $KITTY_WINDOW_ID ]]; then
+      blehook PRECMD+='printf "\e]1337;SetUserVar=in_blesh=MQ==\a"'
+      blehook PREEXEC+='printf "\e]1337;SetUserVar=in_blesh\a"'
+    fi
+
     # Syntax highlighting
     bleopt highlight_syntax=1
     bleopt highlight_filename=1

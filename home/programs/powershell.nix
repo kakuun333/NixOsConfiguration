@@ -16,6 +16,23 @@
     Set-PSReadLineOption -PredictionSource History
     Set-PSReadLineOption -PredictionViewStyle InlineView
 
+    # 只在 PSReadLine 讀取指令時，讓 Kitty 將 Ctrl+Shift+Z 轉成 Ctrl+Y。
+    if ($env:KITTY_WINDOW_ID) {
+      function PSConsoleHostReadLine {
+        $lastRunStatus = $?
+        [Console]::Write("`e]1337;SetUserVar=in_psreadline=MQ==`a")
+        try {
+          [Microsoft.PowerShell.PSConsoleReadLine]::ReadLine($Host.Runspace, $ExecutionContext, $lastRunStatus)
+        } finally {
+          [Console]::Write("`e]1337;SetUserVar=in_psreadline`a")
+        }
+      }
+    }
+
+    # Windows 模式已支援 Ctrl+A 和 Shift+左右鍵，補上選取至行首、行尾。
+    Set-PSReadLineKeyHandler -Key Shift+UpArrow -Function SelectBackwardsLine
+    Set-PSReadLineKeyHandler -Key Shift+DownArrow -Function SelectLine
+
     # Autocompletion
     Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
     Set-PSReadLineKeyHandler -Key RightArrow -Function ForwardChar
