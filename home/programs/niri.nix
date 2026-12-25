@@ -67,6 +67,11 @@
       Mod+Up    { focus-workspace-up; }
       Mod+Down  { focus-workspace-down; }
 
+      Super+Alt+Left  { move-column-left; }
+      Super+Alt+Right { move-column-right; }
+      Super+Alt+Up    { move-window-to-workspace-up; }
+      Super+Alt+Down  { move-window-to-workspace-down; }
+
       Mod+Ctrl+Left  { move-column-left; }
       Mod+Ctrl+Right { move-column-right; }
       Mod+Ctrl+Up    { move-column-to-workspace-up; }
