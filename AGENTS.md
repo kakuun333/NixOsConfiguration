@@ -1,41 +1,57 @@
 ## Git Commit Conventions
 
-All commit messages must follow the following format:
+All Git commit messages MUST follow the format defined below.
+
+### Format
 
 `<type>(<scope>): <description>`
 
+For breaking changes:
+
+`<type>(<scope>)!: <description>`
+
 ### Allowed Types
 
-- `init`: Initialize the project.
-- `feat`: Introduce a new feature.
-- `fix`: Fix an existing issue.
-- `style`: Change code formatting without affecting behavior.
-- `theme`: Modify visual appearance or theming.
-- `refactor`: Restructure existing configuration.
-- `perf`: Improve performance.
-- `docs`: Update documentation.
-- `chore`: Perform routine maintenance.
-- `build`: Modify the build system.
-- `deps`: Update dependencies.
-- `revert`: Revert a previous change.
-- `remove`: Remove features or packages.
-- `security`: Improve system security.
+| Type | Description |
+|---|---|
+| `init` | Initialize a project. |
+| `feat` | Introduce a new feature. |
+| `fix` | Fix an existing issue. |
+| `style` | Change code formatting without affecting behavior. |
+| `theme` | Modify visual appearance or theming. |
+| `refactor` | Restructure existing code or configuration without changing behavior. |
+| `perf` | Improve performance. |
+| `docs` | Update documentation. |
+| `chore` | Perform routine maintenance. |
+| `build` | Modify the build system or build process. |
+| `deps` | Add, remove, or update dependencies. |
+| `revert` | Revert a previous change. |
+| `remove` | Remove existing features or functionality. |
+| `security` | Improve security or fix security vulnerabilities. |
 
 ### Rules
 
-- Write commit messages in Traditional Chinese.
-- Use lowercase types and scopes.
-- Use imperative verbs in descriptions.
-- Do not end descriptions with a period.
-- Keep each commit focused on a single logical change.
-- Use the affected module or application name as the scope.
-- Mark breaking changes with `!`.
-- Do not commit credentials, tokens, private keys, or unencrypted secrets.
+- MUST use one of the allowed types.
+- MUST use lowercase English for types and scopes.
+- MUST use kebab-case for scopes containing multiple words.
+- MUST use the affected module, component, or application name as the scope.
+- MUST start descriptions with an action verb.
+- MUST keep descriptions concise, specific, and meaningful.
+- MUST NOT end descriptions with punctuation.
+- MUST keep each commit focused on a single logical change.
+- MUST accurately describe the actual changes.
+- MUST mark breaking changes with `!` immediately after the scope.
+- MUST NOT commit credentials, tokens, private keys, or unencrypted secrets.
 
 ### Examples
 
-- `feat(niri): 新增視窗切換快捷鍵`
-- `fix(fcitx5): 修正輸入法切換問題`
-- `theme(noctalia): 啟用動態桌布配色`
-- `deps(flake): 更新 nixpkgs 輸入`
-- `refactor(home): 拆分應用程式模組`
+- `feat(niri): Add window switching shortcuts`
+- `fix(fcitx5): Fix input method switching issue`
+- `theme(noctalia): Enable dynamic wallpaper colors`
+- `deps(flake): Update nixpkgs input`
+- `refactor(home): Split application modules`
+- `build(export): Unify project build and export workflows`
+- `perf(renderer): Reduce rendering overhead`
+- `remove(legacy): Remove legacy compatibility features`
+- `security(auth): Strengthen token validation`
+- `refactor(api)!: Restructure public interfaces`
